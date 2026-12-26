@@ -27,12 +27,12 @@ mvn clean verify -Dtest='!AWSStorageIntegrationTest' -Dsurefire.failIfNoSpecifie
 ## - Following dependencies are used: 
 
 ### Application
-- Spring Boot 3.5 (Web, Validation)
+- Spring Boot 4.2 (Web MVC, Validation)
 - AWS SDK for Java 2.x (S3)
 - Lombok
 
 ### Swagger
-- springdoc-openapi 2.x
+- springdoc-openapi 3.x
 - OpenAPI docs [http://localhost:8080/v3/api-docs/](http://localhost:8080/v3/api-docs/)
 - Swagger UI [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 
