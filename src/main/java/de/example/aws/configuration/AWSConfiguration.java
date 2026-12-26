@@ -46,9 +46,12 @@ public class AWSConfiguration {
             S3Client s3Client,
             @Value("${aws.s3.bucket}") String bucketName,
             @Value("${aws.s3.endpointUrl}") String endpointUrl) {
-        // Lombok Builder doesn`t work
         log.info("S3Repository is used");
-        return new S3Repository(s3Client, bucketName, endpointUrl);
+        return S3Repository.builder()
+                .s3Client(s3Client)
+                .bucketName(bucketName)
+                .endpointUrl(endpointUrl)
+                .build();
     }
 
     @Bean

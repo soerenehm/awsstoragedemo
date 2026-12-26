@@ -1,5 +1,6 @@
 package de.example.aws.repository;
 
+import lombok.Builder;
 import org.springframework.http.MediaType;
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.core.sync.RequestBody;
@@ -13,11 +14,12 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import java.io.File;
 import java.io.InputStream;
 
+@Builder
 public class S3Repository implements StorageRepository {
 
-    private S3Client s3Client;
-    private String bucketName;
-    private String endpointUrl;
+    private final S3Client s3Client;
+    private final String bucketName;
+    private final String endpointUrl;
 
     public S3Repository(S3Client s3Client, String bucketName, String endpointUrl) {
         this.s3Client = s3Client;
