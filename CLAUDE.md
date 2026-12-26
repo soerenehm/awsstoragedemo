@@ -20,7 +20,7 @@ mvn spring-boot:run                                # run the app
 
 Build notes:
 - The Spring Boot parent manages the versions of Lombok, JUnit, Mockito and Hamcrest, so don't pin them in `pom.xml`. The AWS SDK version comes from the imported `software.amazon.awssdk:bom` (`aws.version`). springdoc (`springdoc-openapi-starter-webmvc-ui`) is pinned through `springdoc.version`, and its 3.x line matches Boot 4.
-- Tests use `spring-boot-starter-webmvc-test`. It brings `spring-boot-starter-test` (JUnit Jupiter, Mockito incl. `mockito-junit-jupiter`, Hamcrest) and `spring-boot-resttestclient`, so don't declare those separately. In Boot 4, `TestRestTemplate` lives in `org.springframework.boot.resttestclient` and needs `@AutoConfigureTestRestTemplate` on the test class.
+- Tests use `spring-boot-starter-webmvc-test`. It brings `spring-boot-starter-test` (JUnit Jupiter, Mockito incl. `mockito-junit-jupiter`, Hamcrest) and `spring-boot-resttestclient`, so don't declare those separately. HTTP tests use Spring Framework's `RestTestClient` with `@AutoConfigureRestTestClient`. With `RANDOM_PORT` it is bound to the running server, so relative URIs work. `TestRestTemplate` and `@AutoConfigureTestRestTemplate` are deprecated for removal since Boot 4.2, so don't use them.
 - `netty-nio-client` is excluded from `s3` on purpose, because the app only uses the synchronous `S3Client` (via `apache5-client`). Remove the exclusion only if you add `S3AsyncClient`.
 
 ## Configuration
