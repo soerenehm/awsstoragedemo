@@ -36,7 +36,7 @@ Layers: `StorageController` → `StorageService` → `StorageRepository` (interf
 
 - **Controller** catches every exception and maps it to an HTTP status: upload/delete errors return 500 with a message string, and get errors return 404. The `url` request header (for get and delete) is the full `endpointUrl/bucket/filename`.
 - **Service** takes the filename from that URL (the text after the last `/`) and passes only the filename to the repository. On upload it writes the `MultipartFile` to a temp file in the **current working directory** under its original name, uploads it, then deletes it.
-- **S3Repository** gets the bucket and endpoint URL as constructor args (wired in `AWSConfiguration`; a comment there says the Lombok builder doesn't work). Upload returns `endpointUrl + "/" + bucket + "/" + fileName`.
+- **S3Repository** holds the `S3Client`, bucket and endpoint URL in final fields. It uses Lombok `@Builder`, and `AWSConfiguration` creates the bean via `S3Repository.builder()`. The constructor is kept because the unit tests call it directly. Upload returns `endpointUrl + "/" + bucket + "/" + fileName`.
 - `S3Client` is built with a static credentials provider from `aws.s3.access_key_id` / `secret_access_key` and `aws.s3.region`.
 
 ## Tests
