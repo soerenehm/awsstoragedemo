@@ -8,7 +8,7 @@ Spring Boot demo app that exposes a REST API (`/s3/uploadFile`, `/s3/getFile`, `
 
 ## Commands
 
-Maven (`pom.xml` with `spring-boot-starter-parent` 3.5.x, Java 21):
+Maven (`pom.xml` with `spring-boot-starter-parent` 4.2.x, Java 21):
 
 ```bash
 mvn clean verify                                   # compile + test + package (executable jar)
@@ -19,8 +19,9 @@ mvn spring-boot:run                                # run the app
 ```
 
 Build notes:
-- The Spring Boot parent manages the versions of Lombok, JUnit, Mockito and Hamcrest, so don't pin them in `pom.xml`. The AWS SDK version comes from the imported `software.amazon.awssdk:bom` (`aws.version`). springdoc (`springdoc-openapi-starter-webmvc-ui`) is pinned through `springdoc.version`, and its 2.8.x line matches Boot 3.5.
-- `spring-boot-starter-test` already brings `mockito-junit-jupiter` and JUnit Jupiter, so don't declare them separately.
+- The Spring Boot parent manages the versions of Lombok, JUnit, Mockito and Hamcrest, so don't pin them in `pom.xml`. The AWS SDK version comes from the imported `software.amazon.awssdk:bom` (`aws.version`). springdoc (`springdoc-openapi-starter-webmvc-ui`) is pinned through `springdoc.version`, and its 3.x line matches Boot 4.
+- Tests use `spring-boot-starter-webmvc-test`. It brings `spring-boot-starter-test` (JUnit Jupiter, Mockito incl. `mockito-junit-jupiter`, Hamcrest) and `spring-boot-resttestclient`, so don't declare those separately. In Boot 4, `TestRestTemplate` lives in `org.springframework.boot.resttestclient` and needs `@AutoConfigureTestRestTemplate` on the test class.
+- `netty-nio-client` is excluded from `s3` on purpose, because the app only uses the synchronous `S3Client` (via `apache5-client`). Remove the exclusion only if you add `S3AsyncClient`.
 
 ## Configuration
 
