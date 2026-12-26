@@ -15,7 +15,7 @@ A rest controller offers endpoints to upload, get and delete a file for an alrea
 mvn clean verify       # compile, run all tests, build the executable jar
 mvn test -Dtest=StorageServiceTest   # run a single test class
 mvn spring-boot:run    # start the application on http://localhost:8080
-java -jar target/awsstoragedemo-0.0.1-SNAPSHOT.jar   # or run the built jar
+java -jar target/awsstoragedemo-1.0.0-SNAPSHOT.jar   # or run the built jar
 ```
 
 Note: `AWSStorageIntegrationTest` uploads, reads and deletes `projects.json` in the configured S3 bucket and therefore needs valid AWS credentials. To build without it:
